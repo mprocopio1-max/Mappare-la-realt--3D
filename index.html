@@ -11,7 +11,7 @@
 :root{--ink:#111;--ink2:#3a3a3a;--g1:#8a8a86;--paper:#F6F6F3;--gaza:#F2D13A;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(120% 90% at 50% 40%,#FDFDFB 0%,#F3F3EF 60%,#E9E9E4 100%)}
+body{background:#F1EFEA}
 #scene,#labels{position:fixed;inset:0}
 #labels{pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -25,7 +25,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* hover caption */
 #tip{position:fixed;left:0;top:0;z-index:15;pointer-events:none;width:270px;background:rgba(255,255,255,.96);border:.6px solid #141414;padding:9px 11px 11px;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s}
 #tip.on{opacity:1;transform:none}
-#tip.pal{border-left:3px solid var(--gaza)}
+#tip{border-left-width:4px}
 #tip .d{font-family:var(--mono);font-size:9px;color:#6B6B6B}
 #tip .t{font-family:var(--sans);font-weight:700;font-size:11px;text-transform:uppercase;line-height:1.25;margin:3px 0 6px;color:#141414}
 #tip .b{font-family:var(--sans);font-size:11.5px;line-height:1.45;color:#2A2A2A}
@@ -51,14 +51,15 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* in-tour labels */
 .lab{font-family:var(--sans);font-size:9.5px;font-weight:700;text-transform:uppercase;line-height:1.2;background:rgba(255,255,255,.93);border:.6px solid #141414;padding:3px 6px 4px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .35s;pointer-events:none;color:#141414}
-.lab.pal{border-left:2.6px solid var(--gaza)}
+.lab{border-left-width:3px}
+.lab.key{background:#141414;color:#fff;border-color:#141414}
 .lab.on{opacity:1}
 .city,.tick,.band{white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;color:#141414}
 .city{font-family:var(--mono);font-size:8.8px;font-weight:700;background:#141414;color:var(--gaza);padding:2px 5px}
-.tick{font-family:var(--mono);font-size:10px;font-weight:400}
-.band{font-family:var(--sans);line-height:1}
-.band .c{display:block;font-family:var(--mono);font-size:8.5px;font-weight:400;color:#141414;margin-bottom:2px}
-.band .n{display:block;font-size:11.5px;font-weight:700;letter-spacing:.01em}
+.tick{font-family:var(--sans);font-size:13px;font-weight:700;background:#141414;color:#fff;padding:2px 7px 3px}
+.band{font-family:var(--mono);line-height:1;color:#fff;padding:3px 7px 4px}
+.band .c{display:inline;font-size:10px;font-weight:700;margin-right:6px}
+.band .n{display:inline;font-size:10.5px;font-weight:700;letter-spacing:.08em}
 .city.on,.tick.on,.band.on{opacity:1}
 
 #lightbox{position:fixed;inset:0;z-index:30;background:rgba(246,246,243,.86);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;gap:28px;padding:40px;opacity:0;pointer-events:none;transition:opacity .3s;cursor:zoom-out}
@@ -81,7 +82,19 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #scale .lbl{display:flex;justify-content:space-between;margin-top:5px}
 #scale .sub{font-size:8.5px;color:#6B6B6B;margin-top:3px}
 .ui-on #compass,.ui-on #scale{opacity:1}
-#loader{position:fixed;inset:0;z-index:40;background:#F6F6F3;transition:opacity .8s}
+#loader{position:fixed;inset:0;z-index:40;background:#F1EFEA;transition:opacity .8s}
+#legend{position:fixed;right:20px;top:92px;z-index:13;width:236px;background:rgba(251,250,246,.95);border:.6px solid #141414;padding:11px 13px 12px;opacity:0;transition:opacity .6s;font-size:10px}
+.ui-on #legend{opacity:1}
+#legend h4{margin:0 0 8px;font-family:var(--mono);font-size:9px;letter-spacing:.16em}
+#legend .s{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:#6B6A64;margin:9px 0 5px}
+#legend .r{display:flex;align-items:center;gap:8px;margin:3px 0;line-height:1.25}
+#legend .r i{flex:none;width:26px;height:3px;border-radius:2px;position:relative}
+#legend .r i b{position:absolute;left:8px;top:-3.5px;width:10px;height:10px;border-radius:50%;border:1.4px solid #fff}
+#legend .r code{font-family:var(--mono);font-size:8.5px;font-weight:700;width:24px}
+#legend .k{flex:none;width:26px;display:flex;justify-content:center}
+#legend button{float:right;font-family:var(--mono);font-size:9px;margin-top:-2px}
+#legend.min .body{display:none}
+@media (max-width:820px){#legend{display:none}}
 
 @media (max-width:820px){
   #tour{left:12px;right:12px;bottom:12px;width:auto;padding:10px 12px 12px}
@@ -104,6 +117,16 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <button id="explore" disabled><span id="exploreTxt">Esplora</span></button>
 <div id="tip" role="tooltip"></div>
 <button id="compass" aria-label="Bussola: clicca per orientare la mappa con il nord in alto"><svg width="64" height="64" viewBox="-32 -32 64 64" style="overflow:visible"><g id="needle"><path d="M-10 14 L0 -14 L10 14 L0 7 Z" fill="#141414"/></g><text id="nLetter" x="0" y="-19" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#141414">N</text></svg></button>
+<aside id="legend"><button id="legBtn" aria-label="Riduci legenda">–</button><h4>LEGENDA</h4><div class="body">
+<div class="s">CATEGORIE · UN FILO PER CATEGORIA</div><div id="legCats"></div>
+<div class="s">SIMBOLI</div>
+<div class="r"><span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#F2D13A" stroke="#141414" stroke-width="1.6"/></svg></span>Evento chiave</div>
+<div class="r"><span class="k"><svg width="26" height="8"><path d="M0 4h26" stroke="#E2BC12" stroke-width="2" stroke-dasharray="5 3"/></svg></span>Data dell’evento chiave</div>
+<div class="r"><span class="k"><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" fill="#fff" stroke="#C63D7A" stroke-width="2"/></svg></span>Immagine (cornice = categoria)</div>
+<div class="r"><span class="k"><svg width="26" height="10"><path d="M0 5h26" stroke="#fff" stroke-width="4"/><path d="M4 1v8M13 1v8M22 1v8" stroke="#141414"/></svg></span>Linea del tempo lungo la costa</div>
+<div class="r"><span class="k"><svg width="26" height="12"><rect width="26" height="12" fill="#8A9A6A"/><path d="M0 6h26" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/></svg></span>Confine Apple Mappe | Google Maps</div>
+<div class="r"><span class="k"><svg width="26" height="10"><path d="M1 7q6-7 12 0t12 0" fill="none" stroke="#141414" stroke-width=".8"/></svg></span>Curva di livello · densità di eventi</div>
+</div></aside>
 <div id="scale" aria-label="Scala"><div class="bar"><i></i><i></i><i></i><i></i><i></i></div><div class="lbl"><span>0</span><span id="scaleTxt">5 km</span></div></div>
 <section id="tour" aria-live="polite">
   <div class="body"><div class="k"><span id="tk"></span><span id="tn"></span></div><h2 id="tt"></h2><p id="tp"></p></div>
@@ -119,13 +142,22 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 const D = window.DATA, G = D.geo, WT = G.WT, DEP = G.DEP;
-const COL = { view: '#FF272B', platform: '#F2D13A', border: '#141414', back: '#2B59FF' };
-const THREAD_W = { view: 2.6, platform: 4.2, border: 2.3, back: 2.6 };
+const CAT = ['#1E9C8A', '#7C5BD0', '#C63D7A', '#6E9E2C', '#C8782A'];
+const YEL = '#F2D13A';
+const KEYIDS = [48, 33, 18, 7, 54];
+const KEEP = new Set(D.rects.map(r => r.node).concat(KEYIDS));
+const KEYTXT = {
+  48: ['1916', 'Accordo Sykes-Picot', 'Regno Unito e Francia dividono a matita le province arabe dell’Impero ottomano: la Palestina viene tracciata sulla carta prima che sul terreno.'],
+  33: ['1968–1972', 'Earthrise e Blue Marble', 'La Terra intera vista dallo spazio. Lo sguardo dall’alto diventa planetario, e con lui l’idea di poter vedere tutto.'],
+  18: ['1997–2020', 'Kyl-Bingaman Amendment', 'Una legge statunitense limita la risoluzione delle immagini satellitari commerciali di Israele e dei Territori palestinesi: per oltre vent’anni Gaza resta sfocata.'],
+  7: ['2005', 'Google Maps e Google Earth', 'La cartografia passa dallo Stato alla piattaforma privata: la mappa del mondo diventa un servizio aggiornato da un’azienda.'],
+  54: ['2026', 'Temporal mismatch: Apple vs Google', 'Su Google la città appare distrutta, su Apple ancora intatta. La mappa non mostra il presente, ma la data dell’ultima immagine.'],
+};
 const LAYER = [
   { code: 'L05', name: 'TECNOLOGIA' }, { code: 'L04', name: 'RAPPRESENTAZIONE' }, { code: 'L03', name: 'POLITICA' },
-  { code: 'L02', name: 'CULTURA' }, { code: 'L01', name: 'PRATICHE' }, { code: 'L00', name: 'GAZA 2023–2026' },
+  { code: 'L02', name: 'CULTURA' }, { code: 'L01', name: 'PRATICHE' }, { code: 'L00', name: 'GAZA · APPLE | GOOGLE' },
 ];
-const THICK = L => L === 5 ? 46 : 9;
+const THICK = L => L === 5 ? 20 : 9;
 const GAP = 330;
 
 // ---------------------------------------------------------------- setup
@@ -151,13 +183,32 @@ const layerY = L => state.intro ? introY[L] : (5 - L) * state.gap;
 const topY = L => layerY(L) + THICK(L);
 const W = (u, v, y) => new THREE.Vector3(u - WT / 2, y, v - DEP / 2);
 
-// soft ground shadow
+// ground: the map around Gaza (faded satellite, clouds, contour lines, timeline)
+const GR_ = window.GROUND;
+let groundM;
 {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
-  const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128); gr.addColorStop(0, 'rgba(0,0,0,.22)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(WT * 1.35, DEP * 2.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
-  m.rotation.x = -Math.PI / 2; m.position.y = -40; scene.add(m);
+  const gw = GR_.u1 - GR_.u0, gh = GR_.v1 - GR_.v0;
+  const t = new THREE.TextureLoader().load(window.TEX.ground); t.colorSpace = THREE.SRGBColorSpace;
+  groundM = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(gw, gh), groundM);
+  m.rotation.x = -Math.PI / 2; m.position.set((GR_.u0 + GR_.u1) / 2 - WT / 2, -0.5, (GR_.v0 + GR_.v1) / 2 - DEP / 2); m.renderOrder = -1; scene.add(m);
+}
+// watercolour clouds drifting around the strip
+const clouds = [];
+{
+  const ct = new THREE.TextureLoader().load(window.TEX.cloud); ct.colorSpace = THREE.SRGBColorSpace;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 34; k++) {
+    const side = rnd() < .5 ? -1 : 1;
+    const u = -350 + rnd() * (WT + 700);
+    const v = side < 0 ? -120 - rnd() * 520 : DEP + 80 + rnd() * 560;
+    const high = rnd() < .28;
+    const y = high ? 300 + rnd() * 1300 : 10 + rnd() * 160;
+    const sc = (high ? 420 : 520) + rnd() * 700;
+    const mat = new THREE.SpriteMaterial({ map: ct, transparent: true, depthWrite: false, opacity: 0 });
+    const sp = new THREE.Sprite(mat); sp.scale.set(sc, sc * (.55 + rnd() * .25), 1); sp.position.copy(W(u, v, y)); sp.renderOrder = 1;
+    scene.add(sp); clouds.push({ sp, mat, base: sp.position.clone(), ph: rnd() * 6.28, sp_: .02 + rnd() * .04, op: high ? .18 : .34 + rnd() * .18 });
+  }
 }
 
 // ---------------------------------------------------------------- slabs
@@ -173,11 +224,12 @@ for (let L = 0; L < 6; L++) {
   const tex = loader.load(window.TEX[L], () => { if (--pending === 0) ready(); });
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const topM = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
-  const sideM = new THREE.MeshBasicMaterial({ color: L === 5 ? 0x161616 : 0xD3D3CE, transparent: true });
+  topM.userData.max = L === 5 ? 1 : 0.94;
+  const sideM = new THREE.MeshBasicMaterial({ color: L === 5 ? 0x2A2A2A : CAT[L], transparent: true });
   const mesh = new THREE.Mesh(geo, [topM, sideM]); mesh.userData.L = L;
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: .35 }));
   const grp = new THREE.Group(); grp.add(mesh, edges); scene.add(grp);
-  const el = document.createElement('div'); el.className = 'band'; el.innerHTML = `<span class="c">${LAYER[L].code}</span><span class="n">${LAYER[L].name}</span>`;
+  const el = document.createElement('div'); el.className = 'band'; el.innerHTML = `<span class="c">${LAYER[L].code}</span><span class="n">${LAYER[L].name}</span>`; el.style.background = L === 5 ? '#141414' : CAT[L];
   const lab = new CSS2DObject(el); lab.center.set(0, 0.5); scene.add(lab);
   layers.push({ grp, mesh, topM, sideM, edgeM: edges.material, lab, el, op: 1, opT: 1 });
 }
@@ -194,7 +246,22 @@ function vMax(u) {
   for (let i = 0; i < P.length; i++) { const [u1, v1] = P[i], [u2, v2] = P[(i + 1) % P.length]; if ((u1 - u) * (u2 - u) <= 0 && u1 !== u2) hits.push(v1 + (u - u1) / (u2 - u1) * (v2 - v1)); }
   return hits.length ? Math.max(...hits) : DEP / 2;
 }
-const ticks = G.ticks.map(([y, u]) => { const el = document.createElement('div'); el.className = 'tick'; el.textContent = y; const o = new CSS2DObject(el); o.center.set(0.5, -0.2); scene.add(o); return { o, el, u, v: vMax(u) + 40 }; });
+function vMin(u) {
+  const P = G.poly; let hits = [];
+  for (let i = 0; i < P.length; i++) { const [u1, v1] = P[i], [u2, v2] = P[(i + 1) % P.length]; if ((u1 - u) * (u2 - u) <= 0 && u1 !== u2) hits.push(v1 + (u - u1) / (u2 - u1) * (v2 - v1)); }
+  return hits.length ? Math.min(...hits) : DEP / 2;
+}
+const COAST = [15, 16, 17, 18, 19, 20, 21, 0].map(i => G.poly[i]).sort((a, b) => a[0] - b[0]);
+function coastV(u) {
+  const C = COAST, n = C.length;
+  if (u <= C[0][0]) return C[0][1] + (C[1][1] - C[0][1]) / (C[1][0] - C[0][0]) * (u - C[0][0]);
+  for (let i = 0; i < n - 1; i++) if (u >= C[i][0] && u <= C[i + 1][0]) return C[i][1] + (C[i + 1][1] - C[i][1]) * (u - C[i][0]) / (C[i + 1][0] - C[i][0]);
+  return C[n - 1][1] + (C[n - 1][1] - C[n - 2][1]) / (C[n - 1][0] - C[n - 2][0]) * (u - C[n - 1][0]);
+}
+const tlV = u => { let s = 0; for (let k = 0; k < 9; k++) s += coastV(u - 120 + k * 30); return s / 9 - window.TOFF; };
+function yearU(y) { const T = G.ticks; for (let i = 0; i < T.length - 1; i++) if (y <= T[i + 1][0]) return T[i][1] + (T[i + 1][1] - T[i][1]) * (y - T[i][0]) / (T[i + 1][0] - T[i][0]); return T[T.length - 1][1]; }
+const MAJOR = [1492, 1800, 1900, 1945, 1968, 1990, 2000, 2010, 2026];
+const ticks = MAJOR.map(y => { const el = document.createElement('div'); el.className = 'tick'; el.textContent = y; const o = new CSS2DObject(el); o.center.set(1.25, 0.5); scene.add(o); const u = yearU(y); return { o, el, u, v: tlV(u) }; });
 
 const tickLine = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: 0 }));
 scene.add(tickLine);
@@ -203,73 +270,49 @@ const hoverBox = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBa
 hoverBox.renderOrder = 20; scene.add(hoverBox);
 
 // ---------------------------------------------------------------- markers
-function spriteTex(kind) {
+function dotTex(fill, stroke, r, lw) {
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
-  g.translate(64, 64); g.lineJoin = 'round';
-  if (kind === 'view') { g.beginPath(); g.arc(0, 0, 34, 0, 7); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 12; g.strokeStyle = COL.view; g.stroke(); }
-  else if (kind === 'platform') { g.beginPath(); g.arc(0, 0, 40, 0, 7); g.fillStyle = COL.platform; g.fill(); g.lineWidth = 9; g.strokeStyle = '#141414'; g.stroke(); }
-  else if (kind === 'border') { g.fillStyle = '#141414'; g.beginPath(); g.roundRect(-34, -34, 68, 68, 10); g.fill(); }
-  else if (kind === 'back') { g.beginPath(); g.moveTo(0, -44); g.lineTo(44, 0); g.lineTo(0, 44); g.lineTo(-44, 0); g.closePath(); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 10; g.strokeStyle = COL.back; g.stroke(); }
-  else if (kind === 'concept') { g.beginPath(); g.moveTo(0, -48); g.lineTo(48, 0); g.lineTo(0, 48); g.lineTo(-48, 0); g.closePath(); g.fillStyle = '#141414'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#fff'; g.stroke(); }
-  else if (kind === 'hub') { g.beginPath(); g.arc(0, 0, 56, 0, 7); g.fillStyle = COL.platform; g.fill(); g.lineWidth = 9; g.strokeStyle = '#141414'; g.stroke(); g.beginPath(); g.arc(0, 0, 18, 0, 7); g.fillStyle = '#141414'; g.fill(); }
-  else { g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fillStyle = '#141414'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#fff'; g.stroke(); }
+  g.beginPath(); g.arc(64, 64, r, 0, 7); g.fillStyle = fill; g.fill(); g.lineWidth = lw; g.strokeStyle = stroke; g.stroke();
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const TEXS = {}; ['view', 'platform', 'border', 'back', 'concept', 'hub', 'dot'].forEach(k => TEXS[k] = spriteTex(k));
+const CATTEX = CAT.map(c => dotTex(c, '#ffffff', 40, 14));
+const KEYTEX = dotTex(YEL, '#141414', 46, 12);
 const nodes = D.nodes.map(n => {
-  const kind = n.hub ? 'hub' : n.concept ? 'concept' : (n.threads[0] || 'dot');
-  const mat = new THREE.SpriteMaterial({ map: TEXS[kind], transparent: true, depthTest: false, opacity: 0 });
-  const sp = new THREE.Sprite(mat); sp.renderOrder = 10;
-  const s = kind === 'hub' ? 64 : kind === 'dot' ? 20 : kind === 'concept' ? 32 : 30; sp.scale.set(s, s, 1); sp.userData.n = n.i;
+  const keep = KEEP.has(n.i), key = KEYIDS.includes(n.i);
+  const mat = new THREE.SpriteMaterial({ map: key ? KEYTEX : CATTEX[Math.min(n.L, 4)], transparent: true, depthTest: false, opacity: 0 });
+  const sp = new THREE.Sprite(mat); sp.renderOrder = 10; sp.visible = keep;
+  const s = key ? 34 : 20; sp.scale.set(s, s, 1); sp.userData.n = n.i;
   scene.add(sp);
-  const el = document.createElement('div'); el.className = 'lab' + (n.pal ? ' pal' : ''); el.textContent = n.title;
+  const el = document.createElement('div'); el.className = 'lab' + (key ? ' key' : ''); el.textContent = key ? `${KEYTXT[n.i][0]} · ${KEYTXT[n.i][1]}` : n.title;
+  if (!key) el.style.borderLeftColor = CAT[Math.min(n.L, 4)];
   const lab = new CSS2DObject(el); lab.center.set(0.5, 1.6); scene.add(lab);
-  return { ...n, sp, mat, el, lab, op: 0, opT: 0 };
+  return { ...n, keep, key, sp, mat, el, lab, op: 0, opT: 0 };
 });
 const P3 = n => W(n.u, n.v, topY(n.L) + 3);
 
-// ---------------------------------------------------------------- threads
-const threads = D.threads.map(t => {
-  const m = new THREE.MeshBasicMaterial({ color: COL[t.key], transparent: true, opacity: 0 });
-  const mc = new THREE.MeshBasicMaterial({ color: 0x141414, transparent: true, opacity: 0, side: THREE.BackSide });
-  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), m); mesh.renderOrder = 5;
-  const casing = t.key === 'platform' ? new THREE.Mesh(new THREE.BufferGeometry(), mc) : null;
-  scene.add(mesh); if (casing) scene.add(casing);
-  return { ...t, m, mc, mesh, casing, op: 0, opT: 0 };
+// ---------------------------------------------------------------- threads: one per category
+const threads = [0, 1, 2, 3, 4].map(L => {
+  const seq = D.nodes.filter(n => n.L === L && KEEP.has(n.i)).sort((a, b) => a.u - b.u).map(n => n.i);
+  const m = new THREE.MeshBasicMaterial({ color: CAT[L], transparent: true, opacity: 0 });
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), m); mesh.renderOrder = 5; scene.add(mesh);
+  return { L, seq, m, mesh, op: 0, opT: 0 };
 });
-function curveOf(seq) {
-  const path = new THREE.CurvePath();
-  const pts = seq.map(i => P3(nodes[i]));
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i], b = pts[i + 1], dy = b.y - a.y;
-    const c1 = new THREE.Vector3(a.x + (b.x - a.x) * .18, a.y + dy * .5, a.z + (b.z - a.z) * .18);
-    const c2 = new THREE.Vector3(b.x - (b.x - a.x) * .18, b.y - dy * .5, b.z - (b.z - a.z) * .18);
-    if (Math.abs(dy) < 1) { c1.y += 14; c2.y += 14; }
-    path.add(new THREE.CubicBezierCurve3(a, c1, c2, b));
-  }
-  return path;
-}
-const plumbM = new THREE.LineBasicMaterial({ color: 0xE2BC12, transparent: true, opacity: 0 });
-const plumb = new THREE.LineSegments(new THREE.BufferGeometry(), plumbM); scene.add(plumb);
-const plumbDots = nodes.filter(n => n.pal && !n.hub && n.L !== 5).map(n => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEXS.platform, transparent: true, opacity: 0 })); sp.scale.set(11, 11, 1); scene.add(sp); return { n, sp }; });
+function curveOf(seq) { return new THREE.CatmullRomCurve3(seq.map(i => P3(nodes[i])), false, 'centripetal', .5); }
+// key events: dashed yellow line from the coast (where the timeline points) up to the event
+const keyM = new THREE.LineDashedMaterial({ color: 0xE2BC12, dashSize: 9, gapSize: 6, transparent: true, opacity: 0 });
+const keyLine = new THREE.LineSegments(new THREE.BufferGeometry(), keyM); scene.add(keyLine);
 let threadsBuilt = -1;
 function rebuild(full) {
   layers.forEach((l, L) => { l.grp.position.y = layerY(L); l.lab.position.copy(W(WT + 30, DEP * 0.55, topY(L))); });
   nodes.forEach(n => { const p = P3(n); n.sp.position.copy(p); n.lab.position.copy(p); });
   if (full || threads.some(t => t.op > 0.01)) {
-    threads.forEach(t => {
-      const c = curveOf(t.seq), seg = t.seq.length * 40;
-      t.mesh.geometry.dispose(); t.mesh.geometry = new THREE.TubeGeometry(c, seg, THREAD_W[t.key] * .5, 6, false);
-      if (t.casing) { t.casing.geometry.dispose(); t.casing.geometry = new THREE.TubeGeometry(c, seg, THREAD_W[t.key] * .5 + 1.4, 6, false); }
-    });
+    threads.forEach(t => { if (t.seq.length < 2) return; const c = curveOf(t.seq); t.mesh.geometry.dispose(); t.mesh.geometry = new THREE.TubeGeometry(c, t.seq.length * 30, 1.9, 6, false); });
   }
   const arr = [];
-  plumbDots.forEach(({ n, sp }) => { const p = P3(n); const b = W(n.u, n.v, topY(5) + 1); arr.push(p.x, p.y, p.z, b.x, b.y, b.z); sp.position.copy(b); });
-  plumb.geometry.dispose(); plumb.geometry = new THREE.BufferGeometry(); plumb.geometry.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+  KEYIDS.forEach(i => { const n = nodes[i]; const a = W(n.u, vMin(n.u), topY(5) + 1), b = W(n.u, n.v, topY(5) + 1), c = P3(n); arr.push(a.x, a.y, a.z, b.x, b.y, b.z, b.x, b.y, b.z, c.x, c.y, c.z); });
+  keyLine.geometry.dispose(); keyLine.geometry = new THREE.BufferGeometry(); keyLine.geometry.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); keyLine.computeLineDistances();
   cityLabs.forEach(c => c.o.position.copy(W(c.u, c.v, topY(5))));
-  const tk = [];
-  ticks.forEach(t => { const a = W(t.u, t.v - 34, topY(5) - THICK(5) * 0.5), b = W(t.u, t.v - 12, topY(5) - THICK(5) * 0.5); t.o.position.copy(W(t.u, t.v, topY(5) - THICK(5) * 0.5)); tk.push(a.x, a.y, a.z, b.x, b.y, b.z); });
-  tickLine.geometry.dispose(); tickLine.geometry = new THREE.BufferGeometry(); tickLine.geometry.setAttribute('position', new THREE.Float32BufferAttribute(tk, 3));
+  ticks.forEach(t => t.o.position.copy(W(t.u, t.v, 1)));
 }
 rebuild(true);
 
@@ -283,7 +326,7 @@ function framing(pts, az, el, pad = 1.15, lift = 0, shift) {
   const vf = camera.fov * DEG / 2, hf = Math.atan(Math.tan(vf) * camera.aspect);
   const narrow = innerWidth < 820 ? 1.25 : 1;
   const d = r / Math.sin(Math.min(vf, hf)) * pad * narrow;
-  const dir = new THREE.Vector3(Math.cos(el * DEG) * Math.cos(az * DEG), Math.sin(el * DEG), Math.cos(el * DEG) * Math.sin(az * DEG));
+  const dir = new THREE.Vector3(Math.cos(el * DEG) * Math.cos(az * DEG), Math.sin(el * DEG), -Math.cos(el * DEG) * Math.sin(az * DEG));   // seen from the sea side
   const sh = shift ?? (state.touring && innerWidth > 820 ? 0.2 : 0);
   const right = new THREE.Vector3().crossVectors(dir.clone().negate(), new THREE.Vector3(0, 1, 0));
   if (right.lengthSq() < 1e-4) right.set(0, 0, -1); right.normalize();
@@ -300,83 +343,58 @@ const HOME = () => withGap(GAP, () => framing(allPts(), 45, 28, 1.08, -40, inner
 // ---------------------------------------------------------------- focus / fading
 function setFocus(f) {
   layers.forEach((l, L) => { l.opT = !f.layers || f.layers.includes(L) ? 1 : 0.07; l.el.classList.toggle('on', !!f.bands && (!f.layers || f.layers.includes(L))); });
-  threads.forEach(t => t.opT = !f.threads || f.threads.includes(t.key) ? 1 : 0.06);
+  threads.forEach(t => t.opT = !f.threads || f.threads.includes(t.L) ? 1 : 0.06);
   const nodeSet = f.nodes ? new Set(f.nodes) : null;
   nodes.forEach(n => {
+    if (!n.keep) { n.opT = 0; n.el.classList.remove('on'); return; }
     const inLayer = !f.layers || f.layers.includes(n.L);
-    const inThread = f.threads ? n.threads.some(k => f.threads.includes(k)) : true;
-    n.opT = (nodeSet ? nodeSet.has(n.i) : (inLayer && (f.threads ? inThread : true))) ? 1 : 0.1;
+    n.opT = (nodeSet ? nodeSet.has(n.i) : inLayer) ? 1 : 0.1;
     n.el.classList.toggle('on', !!(f.labels && f.labels.includes(n.i)));
   });
-  plumbM.userData.opT = f.plumb === false ? 0.06 : 0.9;
+  keyM.userData.opT = f.keys === false ? 0.05 : 0.95;
   ticks.forEach(t => t.el.classList.toggle('on', !!f.ticks));
   cityLabs.forEach(c => c.el.classList.toggle('on', !!f.cities));
 }
-const FREE = { layers: null, threads: null, nodes: null, labels: [], plumb: null, bands: true, ticks: true };
+const FREE = { layers: null, threads: null, nodes: null, labels: KEYIDS, bands: true, ticks: true };
 
 // ---------------------------------------------------------------- tour
-const byT = s => nodes.filter(n => n.title.toLowerCase().includes(s.toLowerCase())).map(n => n.i);
-const one = s => byT(s)[0];
-const inLayer = L => nodes.filter(n => n.L === L).map(n => n.i);
-const inThread = k => D.threads.find(t => t.key === k).seq;
-const HUB = nodes.find(n => n.hub).i;
+const inLayer = L => nodes.filter(n => n.L === L && n.keep).map(n => n.i);
 const ptsOf = ids => ids.map(i => P3(nodes[i]));
-const sw = k => `<span class="sw" style="background:${COL[k]}"></span>`;
-
+const sw = L => `<span class="sw" style="background:${CAT[L]}"></span>`;
+const ysw = `<span class="sw" style="background:${YEL}"></span>`;
+const keyStep = (i, k) => {
+  const n = D.nodes[i], [d, t, p] = KEYTXT[i];
+  return { k: `Evento chiave ${k} di 5 · ${LAYER[n.L].name.toLowerCase()}`, t: `${d} · ${t}`, p: ysw + p,
+    f: () => ({ layers: [n.L, 5], threads: [n.L], nodes: [i], labels: [i], keys: true, ticks: true }),
+    cam: () => { const m = nodes[i]; return framing([P3(m), W(m.u, m.v, topY(5)), W(m.u, tlV(m.u), 0), W(m.u - 320, m.v, topY(m.L)), W(m.u + 320, m.v, topY(m.L))], 58, 16, 1.35); } };
+};
 const STEPS = [
   { k: 'Introduzione', t: 'Mappare la realtà',
-    p: 'Questa mappa ricostruisce come lo sguardo cartografico è cambiato dal 1492 a oggi, e come tutte queste storie arrivano a un unico territorio: Gaza tra il 2023 e il 2026. È costruita come un sistema GIS: strati sovrapposti, ognuno dedicato a una categoria.',
+    p: 'Questa mappa ricostruisce come lo sguardo cartografico è cambiato dal 1492 a oggi, e come tutte queste storie arrivano a un unico territorio: Gaza tra il 2023 e il 2026. Ogni strato è una categoria, ogni categoria ha un colore e un filo che ne unisce gli eventi nel tempo.',
     f: () => FREE, cam: () => framing(allPts(), 45, 28, 1.02) },
-  { k: 'La forma', t: 'Ogni strato ha la forma della Striscia',
-    p: 'Tutti gli strati ritagliano lo stesso contorno: la Striscia di Gaza. Il territorio non è solo l’argomento della mappa, è il supporto su cui l’intera storia della cartografia viene proiettata.',
-    f: () => ({ ...FREE, labels: [] }), cam: () => framing(layerPts(0).concat(layerPts(5)), 90, 62, 0.95) },
+  { k: 'La mappa', t: 'Gaza divisa tra Apple e Google',
+    p: 'In basso c’è il territorio: la Striscia ricoperta da due immagini satellitari dello stesso luogo. Sul lato del mare Apple Mappe mostra la città ancora intatta, sul lato della terra Google Maps mostra le macerie. Intorno, il satellite sfuma tra le nuvole e le curve di livello.',
+    f: () => ({ layers: [5], threads: [], nodes: [], labels: [], keys: false, ticks: false }), cam: () => framing(layerPts(5), 50, 52, 0.85), cities: true },
   { k: 'Il tempo', t: 'Da Rafah a Beit Hanoun: 1492 → 2026',
-    p: 'L’asse lungo della Striscia diventa una linea del tempo: il 1492 sta a sud, verso Rafah, il 2026 a nord, verso Beit Hanoun. Il tempo non è in scala: gli ultimi decenni occupano più spazio perché sono i più densi di eventi.',
-    f: () => ({ layers: [5], threads: [], nodes: [], labels: [], plumb: false, ticks: true }), cam: () => framing(layerPts(5), 70, 22, 0.78, -20) },
+    p: 'La linea del tempo corre sul mare, parallela alla costa: il 1492 sta a sud, verso Rafah, il 2026 a nord, verso Beit Hanoun. Il tempo non è in scala: gli ultimi decenni occupano più spazio perché sono i più densi di eventi, e lì le curve di livello si infittiscono.',
+    f: () => ({ layers: [5], threads: [], nodes: KEYIDS, labels: [], keys: true, ticks: true }), cam: () => framing(layerPts(5).concat([W(170, tlV(170), 0), W(2080, tlV(2080), 0)]), 70, 26, 0.8, -20), cities: true },
   ...[0, 1, 2, 3, 4].map(L => ({
-    k: `Strato ${String(5 - L).padStart(2, '0')}`, t: LAYER[L].name.charAt(0) + LAYER[L].name.slice(1).toLowerCase(),
-    p: [
+    k: `Categoria ${LAYER[L].code}`, t: LAYER[L].name.charAt(0) + LAYER[L].name.slice(1).toLowerCase(),
+    p: sw(L) + [
       'Gli strumenti che catturano e misurano lo spazio e lo trasformano in dato: fotografia aerea, satelliti, GIS e layer, GPS, Google Maps, Street View, Apple Mappe. Ogni tecnologia cambia ciò che è possibile vedere.',
-      'Proiezioni, convenzioni e linguaggi visivi: da Mercatore a Gall-Peters, Robinson ed Equal Earth fino a Correct the Map, insieme alle contro-visualizzazioni di Du Bois e del Decolonial Atlas. Disegnare il mondo è sempre una scelta.',
-      'Conquistare, dividere, amministrare, sorvegliare, colpire: espansione e cartografia coloniale, Sykes-Picot e la Partizione, guerre, regolazione delle immagini, cloud e intelligenza artificiale militare. È lo strato più denso di eventi su Gaza.',
-      'Come immagini e mappe cambiano il modo di vedere e ricordare: le foto aeree di Auschwitz lette da Farocki, Earthrise, le dashboard della pandemia, Dollar Street, Palestine Open Maps, gli Zuni, The Zionverse. Qui stanno anche i concetti dell’Antropocene.',
-      'Navigare, contribuire, contestare, giocare, investigare: stick charts delle Isole Marshall e Maldhari, OpenStreetMap, counter-mapping, mappe indigene, Queering the Map, GeoGuessr, Forensic Architecture. La mappa come azione, non solo come immagine.',
+      'Proiezioni, convenzioni e linguaggi visivi: da Mercatore a Gall-Peters, Robinson ed Equal Earth, insieme alle contro-visualizzazioni di Du Bois. Disegnare il mondo è sempre una scelta.',
+      'Conquistare, dividere, amministrare, sorvegliare: espansione e cartografia coloniale, Sykes-Picot, guerre mondiali, Guerra fredda, regolazione delle immagini satellitari. È la categoria che più spesso cade su Gaza.',
+      'Come immagini e mappe cambiano il modo di vedere e ricordare: le foto aeree di Auschwitz lette da Farocki, Earthrise, le dashboard della pandemia, Dollar Street, Palestine Open Maps, gli Zuni.',
+      'Navigare, contribuire, contestare, investigare: stick charts delle Isole Marshall, counter-mapping, mappe indigene, Queering the Map, Forensic Architecture. La mappa come azione, non solo come immagine.',
     ][L],
-    f: () => ({ layers: [L], threads: [], nodes: inLayer(L), labels: inLayer(L), plumb: false, mini: true }),
+    f: () => ({ layers: [L], threads: [L], nodes: inLayer(L), labels: inLayer(L), keys: false }),
     cam: () => framing(layerPts(L), 78, 55, 0.98),
   })),
-  { k: 'Strato 00', t: 'Gaza 2023–2026: il territorio',
-    p: 'Lo strato più basso è il territorio reale, ricoperto da due immagini satellitari diverse della stessa Striscia, divise dalla linea tratteggiata. Uno stesso luogo esiste insieme come immagine satellitare, piattaforma commerciale, archivio storico, database investigativo, spazio vissuto e costruzione mediatica.',
-    f: () => ({ layers: [5], threads: [], nodes: [HUB], labels: [HUB], plumb: false }), cam: () => framing(layerPts(5), 50, 50, 0.85) },
-  { k: 'Filo 1 di 4', t: 'Vedere Gaza dall’alto',
-    p: sw('view') + 'Dalla fotografia aerea della Prima guerra mondiale a Sputnik, Landsat e la Guerra del Golfo: lo sguardo verticale nasce militare. L’emendamento Kyl-Bingaman ha tenuto per oltre vent’anni le immagini di Israele e dei Territori palestinesi a bassa risoluzione, e dal 2023 le immagini commerciali di Gaza vengono oscurate o ritardate.',
-    f: () => ({ layers: null, threads: ['view'], nodes: inThread('view'), labels: inThread('view'), plumb: false }), cam: () => framing(ptsOf(inThread('view')), 35, 24, 0.95) },
-  { k: 'Filo 2 di 4', t: 'Confini e potere sulla Palestina',
-    p: sw('border') + 'Dalla cartografia coloniale alla Conferenza di Berlino, da Sykes-Picot alla Partizione: i confini vengono tracciati sulla carta prima che sul terreno. Oggi lo stesso potere passa dalla geospatial intelligence, dal cloud di Project Nimbus, dal GPS jamming e dai sistemi di puntamento The Gospel e Lavender.',
-    f: () => ({ layers: null, threads: ['border'], nodes: inThread('border'), labels: inThread('border'), plumb: false }), cam: () => framing(ptsOf(inThread('border')), 60, 24, 0.95) },
-  { k: 'Filo 3 di 4', t: 'Contro-mappe: rendere visibile Gaza',
-    p: sw('back') + 'Da Du Bois alla decolonizzazione, dal counter-mapping a OpenStreetMap, da Palestine Open Maps a Forensic Architecture e The Zionverse: usare gli strumenti della mappa per rendere visibile ciò che le mappe ufficiali cancellano.',
-    f: () => ({ layers: null, threads: ['back'], nodes: inThread('back'), labels: inThread('back'), plumb: false }), cam: () => framing(ptsOf(inThread('back')), 25, 26, 0.95) },
-  { k: 'Filo 4 di 4 · caso studio', t: 'Da Google Maps ad Apple Mappe',
-    p: sw('platform') + 'Dal GIS alla mappa a strati, dallo Stato alla piattaforma: con Google Maps, Street View e Apple Mappe la cartografia diventa un servizio privato. #PalestineIsHere nel 2016, il traffico in tempo reale spento nel 2023 e il temporal mismatch del 2026 mostrano che cosa una piattaforma decide di far vedere.',
-    f: () => ({ layers: null, threads: ['platform'], nodes: inThread('platform'), labels: inThread('platform'), plumb: false }), cam: () => framing(ptsOf(inThread('platform')), 48, 26, 0.9) },
-  { k: 'Caso studio', t: 'Temporal mismatch',
-    p: 'Nel 2026 su una piattaforma la città appare distrutta, sull’altra ancora intatta. La mappa non mostra il presente, ma la data dell’ultima immagine disponibile: chi decide quando aggiornarla decide anche che cosa, di Gaza, esiste ancora.',
-    f: () => { const m = one('mismatch'); return { layers: [1, 5], threads: ['platform'], nodes: [m, HUB, one('apple'), one('palestineishere')], labels: [m, HUB], plumb: true }; },
-    cam: () => { const m = nodes[one('mismatch')]; return framing([P3(m), W(m.u, m.v, topY(5)), P3(nodes[HUB]), W(m.u - 300, m.v, topY(5))], 55, 26, 1.15); } },
-  { k: 'Ricadute', t: 'I fili a piombo',
-    p: 'Le linee verticali gialle proiettano sul territorio gli eventi che riguardano direttamente la Palestina: Sykes-Picot, la Partizione, Kyl-Bingaman, Nimbus, Lavender, Palestine Open Maps, Forensic Architecture. Ogni strato, prima o poi, cade su Gaza.',
-    f: () => { const p = nodes.filter(n => n.pal).map(n => n.i); return { layers: null, threads: [], nodes: p, labels: p, plumb: true, mini: true }; },
-    cam: () => framing(nodes.filter(n => n.pal).map(P3).concat(layerPts(5).slice(8, 16)), 15, 12, 0.9) },
-  { k: 'Antropocene', t: 'La mappa che trasforma la Terra',
-    p: 'Con T.J. Demos lo sguardo si sposta: le immagini dall’alto non solo rappresentano il pianeta, contribuiscono a trasformarlo. Secondo la tesi dell’Orbis spike l’Antropocene comincia nel 1492, con la conquista: la stessa data da cui parte questa mappa.',
-    f: () => { const c = nodes.filter(n => n.concept).map(n => n.i).concat([one('espansione'), one('earthrise')]); return { layers: [2, 3], threads: [], nodes: c, labels: c, plumb: false }; },
-    cam: () => framing(layerPts(3).slice(0, 12).concat(ptsOf(nodes.filter(n => n.concept).map(n => n.i))), 70, 40, 0.8) },
+  keyStep(48, 1), keyStep(33, 2), keyStep(18, 3), keyStep(7, 4), keyStep(54, 5),
   { k: 'Convergenza', t: 'Tutti i fili arrivano a Gaza',
-    p: 'Tecnologia, rappresentazione, politica, cultura e pratiche scendono strato dopo strato fino a un unico punto: Gaza City. Qui il territorio è insieme bersaglio, immagine, dato e memoria.',
-    f: () => ({ layers: null, threads: null, nodes: null, labels: [HUB], plumb: true }), cam: () => { const h = P3(nodes[HUB]); return framing([h, h.clone().add(new THREE.Vector3(0, state.gap * 5.2, 0)), h.clone().add(new THREE.Vector3(-500, 0, 0))], 10, 10, 1.0); } },
+    p: 'Tecnologia, rappresentazione, politica, cultura e pratiche scendono strato dopo strato fino allo stesso territorio. La mappa non mostra il presente, ma la data dell’ultima immagine: chi decide quando aggiornarla decide anche che cosa, di Gaza, esiste ancora.',
+    f: () => ({ ...FREE }), cam: () => framing(allPts(), 20, 14, 1.0) },
 ];
-
 
 const tourEl = document.getElementById('tour'), prev = document.getElementById('prev'), next = document.getElementById('next');
 const btn = document.getElementById('explore'), btnTxt = document.getElementById('exploreTxt');
@@ -395,10 +413,10 @@ function go(i) {
   prev.disabled = i === 0; next.disabled = i === STEPS.length - 1;
   state.gapT = s.gap ?? GAP;
   const cam = withGap(state.gapT, s.cam);
-  const f = { ...s.f() }; f.bands = true; f.ticks = true; if (i === 2 || i === 8) f.cities = true;
+  const f = { ...s.f() }; f.bands = true; if (f.ticks === undefined) f.ticks = true; if (s.cities) f.cities = true;
   setFocus(f); flyTo(cam, 1700); hideTip();
 }
-function startTour() { state.touring = true; btnTxt.textContent = 'Esci'; tourEl.classList.add('on'); prev.classList.add('on'); next.classList.add('on'); go(0); }
+function startTour() { document.getElementById('legend').classList.add('min'); document.getElementById('legBtn').textContent = '+'; state.touring = true; btnTxt.textContent = 'Esci'; tourEl.classList.add('on'); prev.classList.add('on'); next.classList.add('on'); go(0); }
 function endTour() {
   state.touring = false; btnTxt.textContent = 'Esplora'; tourEl.classList.remove('on'); prev.classList.remove('on'); next.classList.remove('on');
   state.gapT = GAP; setFocus(FREE); flyTo(HOME(), 1500);
@@ -427,16 +445,17 @@ function pick(ev) {
   return null;
 }
 function capHTML(n) {
-  return (n.chip ? `<span class="tag">${n.chip}</span><br>` : '') + `<div class="d">${n.pal ? '<span class="pal"></span>' : ''}${n.date}</div><div class="t">${n.title}</div>` + (n.body ? `<div class="b">${n.body}</div>` : '');
+  if (n.key) { const [d, t, p] = KEYTXT[n.i]; return `<span class="tag" style="background:${YEL};color:#141414">EVENTO CHIAVE · ${LAYER[n.L].code} ${LAYER[n.L].name}</span><br><div class="d">${d}</div><div class="t">${t}</div><div class="b">${p}</div>`; }
+  return `<span class="tag" style="background:${CAT[Math.min(n.L, 4)]}">${LAYER[n.L].code} ${LAYER[n.L].name}</span><br>` + `<div class="d">${n.pal ? '<span class="pal"></span>' : ''}${n.date}</div><div class="t">${n.title}</div>` + (n.body ? `<div class="b">${n.body}</div>` : '');
 }
 function showTip(hit, ev) {
   const key = hit.rect ? 'r' + hit.rect.img : 'n' + hit.node.i;
   if (key !== hoverKey) {
-    hoverKey = key; tip.innerHTML = capHTML(hit.node); tip.classList.toggle('pal', !!hit.node.pal);
+    hoverKey = key; tip.innerHTML = capHTML(hit.node); tip.style.borderLeftColor = hit.node.key ? YEL : CAT[Math.min(hit.node.L, 4)];
     if (hit.rect) {
       const r = hit.rect, y = topY(r.L) + 1.5;
       hoverBox.geometry.dispose(); hoverBox.geometry = new THREE.BufferGeometry().setFromPoints([W(r.u0, r.v0, y), W(r.u1, r.v0, y), W(r.u1, r.v1, y), W(r.u0, r.v1, y)]);
-      hoverBox.userData.opT = 1;
+      hoverBox.userData.opT = 1; hoverBox.material.color.set(CAT[Math.min(r.L, 4)]);
     } else hoverBox.userData.opT = 0;
   }
   const w = 280, h = tip.offsetHeight || 140;
@@ -479,6 +498,10 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 controls.addEventListener('start', () => { anim = null; hideTip(); });
 
 
+// ---------------------------------------------------------------- legend
+document.getElementById('legCats').innerHTML = [0, 1, 2, 3, 4].map(L => `<div class="r"><i style="background:${CAT[L]}"><b style="background:${CAT[L]}"></b></i><code style="color:${CAT[L]}">${LAYER[L].code}</code>${LAYER[L].name.charAt(0) + LAYER[L].name.slice(1).toLowerCase()}</div>`).join('');
+document.getElementById('legBtn').onclick = () => { const l = document.getElementById('legend'); l.classList.toggle('min'); document.getElementById('legBtn').textContent = l.classList.contains('min') ? '+' : '–'; };
+
 // ---------------------------------------------------------------- compass + scale
 const NORTH = new THREE.Vector3(G.north[0], 0, G.north[1]).normalize();
 const nLetter = document.getElementById('nLetter'), needle = document.getElementById('needle'), scaleBar = document.querySelector('#scale .bar'), scaleTxt = document.getElementById('scaleTxt');
@@ -504,7 +527,7 @@ function updateHUD() {
 }
 document.getElementById('compass').onclick = () => {
   const az = Math.atan2(-NORTH.z, -NORTH.x) * 180 / Math.PI;
-  flyTo(withGap(state.gapT, () => framing(allPts(), az, 55, 1.0, 0, 0)), 1400);
+  flyTo(withGap(state.gapT, () => framing(allPts(), -az, 55, 1.0, 0, 0)), 1400);
 };
 
 // ---------------------------------------------------------------- intro: Palestine explodes into layers
@@ -554,16 +577,15 @@ function tick(now) {
   const k = 0.08;
   layers.forEach(l => {
     if (!state.intro) l.op = lerp(l.op, l.opT, k);
-    l.topM.opacity = l.op; l.sideM.opacity = l.op; l.edgeM.opacity = .35 * l.op; l.grp.visible = l.op > 0.02;
+    l.topM.opacity = l.op * l.topM.userData.max; l.sideM.opacity = l.op; l.edgeM.opacity = .35 * l.op; l.grp.visible = l.op > 0.02;
     l.el.style.opacity = l.el.classList.contains('on') ? (l.op > 0.5 ? 1 : 0.3) : 0;
   });
   ticks.forEach(t => t.el.style.opacity = t.el.classList.contains('on') ? (layers[5].op > 0.5 ? 1 : 0.3) : 0);
-  tickLine.material.opacity = ticks[0].el.classList.contains('on') ? (layers[5].op > 0.5 ? 1 : 0.3) : 0;
+  clouds.forEach(c => { c.mat.opacity = lerp(c.mat.opacity, state.intro ? c.op * .6 : c.op, 0.02); c.sp.position.x = c.base.x + Math.sin(now * 0.00005 * c.sp_ * 20 + c.ph) * 60; c.sp.position.z = c.base.z + Math.cos(now * 0.00004 * c.sp_ * 20 + c.ph) * 30; });
   updateHUD();
-  threads.forEach(t => { t.op = lerp(t.op, t.opT, k); t.m.opacity = t.op; if (t.casing) t.mc.opacity = t.op; t.mesh.visible = t.op > 0.01; if (t.casing) t.casing.visible = t.op > 0.01; });
+  threads.forEach(t => { t.op = lerp(t.op, t.opT, k); t.m.opacity = t.op; t.mesh.visible = t.op > 0.01; });
   nodes.forEach(n => { n.op = lerp(n.op, n.opT, k); n.mat.opacity = n.op; });
-  plumbM.opacity = lerp(plumbM.opacity, state.intro ? 0 : (plumbM.userData.opT ?? .9), k);
-  plumbDots.forEach(d => d.sp.material.opacity = plumbM.opacity);
+  keyM.opacity = lerp(keyM.opacity, state.intro ? 0 : (keyM.userData.opT ?? .95), k);
   hoverBox.material.opacity = lerp(hoverBox.material.opacity, hoverBox.userData.opT || 0, 0.25);
   controls.update();
   renderer.render(scene, camera); labelR.render(scene, camera);
