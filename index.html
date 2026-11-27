@@ -164,7 +164,7 @@ const LAYER = [
   { code: 'L05', name: 'TECNOLOGIA' }, { code: 'L04', name: 'RAPPRESENTAZIONE' }, { code: 'L03', name: 'POLITICA' },
   { code: 'L02', name: 'CULTURA' }, { code: 'L01', name: 'PRATICHE' }, { code: 'L00', name: 'GAZA · APPLE | GOOGLE' },
 ];
-const THICK = L => L === 5 ? 20 : 9;
+const THICK = L => L === 5 ? 20 : 3;
 const GAP = 330;
 
 // ---------------------------------------------------------------- setup
@@ -209,11 +209,6 @@ const cloudA = new THREE.TextureLoader().load(window.TEX.worldClouds); cloudA.wr
 const cloudLayerM = new THREE.MeshBasicMaterial({ color: 0xffffff, alphaMap: cloudA, transparent: true, opacity: .62, depthWrite: false });
 const cloudLayer = new THREE.Mesh(new THREE.PlaneGeometry(WD, HD), cloudLayerM);
 cloudLayer.rotation.x = -Math.PI / 2; cloudLayer.position.set(-gx, CLOUD_Y, -gz); cloudLayer.renderOrder = -2; worldGrp.add(cloudLayer);
-// pulsing yellow rings on the world, around Gaza
-const rings = [0, 1, 2].map(k => {
-  const m = new THREE.Mesh(new THREE.RingGeometry(1, 1.012, 160), new THREE.MeshBasicMaterial({ color: 0xF2D13A, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
-  m.rotation.x = -Math.PI / 2; m.position.y = WORLD_Y + 4; m.renderOrder = -2; scene.add(m); return { m, ph: k / 3 };
-});
 function worldView() {
   // look along the map's north so the world reads upright
   const az = Math.atan2(NORTH0.z, -NORTH0.x) * 180 / Math.PI;
@@ -262,9 +257,11 @@ for (let L = 0; L < 6; L++) {
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + WT / 2) / WT, 1 - (pos.getZ(i) + DEP / 2) / DEP);
   const tex = loader.load(window.TEX[L], () => { if (--pending === 0) ready(); });
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const topM = new THREE.MeshBasicMaterial({ map: tex, transparent: true });
-  topM.userData.max = L === 5 ? 1 : 0.94;
-  const sideM = new THREE.MeshBasicMaterial({ color: L === 5 ? 0x2A2A2A : CAT[L], transparent: true });
+  const topM = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: L === 5 });
+  if (L < 5) { topM.alphaMap = loader.load(window.TEX['a' + L]); }
+  topM.userData.max = 1;
+  const sideM = new THREE.MeshBasicMaterial({ color: L === 5 ? 0x2A2A2A : CAT[L], transparent: true, depthWrite: L === 5 });
+  sideM.userData.max = L === 5 ? 1 : 0.35;
   const mesh = new THREE.Mesh(geo, [topM, sideM]); mesh.userData.L = L;
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: .35 }));
   const grp = new THREE.Group(); grp.add(mesh, edges); scene.add(grp);
@@ -618,7 +615,7 @@ function tick(now) {
   const k = 0.08;
   layers.forEach(l => {
     if (!state.intro) l.op = lerp(l.op, l.opT, k);
-    l.topM.opacity = l.op * l.topM.userData.max; l.sideM.opacity = l.op; l.edgeM.opacity = .35 * l.op; l.grp.visible = l.op > 0.02;
+    l.topM.opacity = l.op * l.topM.userData.max; l.sideM.opacity = l.op * l.sideM.userData.max; l.edgeM.opacity = .35 * l.op; l.grp.visible = l.op > 0.02;
     l.el.style.opacity = l.el.classList.contains('on') ? (l.op > 0.5 ? 1 : 0.3) : 0;
   });
   ticks.forEach(t => t.el.style.opacity = t.el.classList.contains('on') ? (layers[5].op > 0.5 ? 1 : 0.3) : 0);
@@ -633,7 +630,7 @@ function tick(now) {
     c.mat.opacity = c.op * edge * (0.85 + 0.15 * Math.sin(now * 0.0005 + c.ph));
   });
   cloudA.offset.x = (cloudA.offset.x + dt * 0.0016) % 1;
-  rings.forEach(r => { const t = ((now / 4200) + r.ph) % 1, rad = 2600 + t * 14000; r.m.scale.set(rad, rad, 1); r.m.material.opacity = (1 - t) * 0.55; });
+
   updateHUD();
   threads.forEach(t => { t.op = lerp(t.op, t.opT, k); t.m.opacity = t.op; t.mesh.visible = t.op > 0.01; });
   nodes.forEach(n => { n.op = lerp(n.op, n.opT, k); n.mat.opacity = n.op; });
