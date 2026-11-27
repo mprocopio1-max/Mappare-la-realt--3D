@@ -11,7 +11,7 @@
 :root{--ink:#111;--ink2:#3a3a3a;--g1:#8a8a86;--paper:#F6F6F3;--gaza:#F2D13A;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
-body{background:#F1EFEA}
+body{background:radial-gradient(120% 100% at 50% 45%,#2E3E66 0%,#1C2847 70%,#141C33 100%)}
 #scene,#labels{position:fixed;inset:0}
 #labels{pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -21,6 +21,9 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #explore:hover{background:#141414;color:#fff}
 #explore .ic{width:8px;height:8px;border-radius:50%;background:var(--gaza);box-shadow:0 0 0 3px rgba(242,209,58,.25)}
 #explore[disabled]{opacity:0;pointer-events:none}
+#world{position:fixed;top:24px;left:128px;z-index:20;background:rgba(255,255,255,.96);color:#141414;border:.6px solid #141414;padding:9px 14px;font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;transition:opacity .6s,background .2s,color .2s}
+#world:hover{background:#141414;color:#fff}
+#world[disabled]{opacity:0;pointer-events:none}
 
 /* hover caption */
 #tip{position:fixed;left:0;top:0;z-index:15;pointer-events:none;width:270px;background:rgba(255,255,255,.96);border:.6px solid #141414;padding:9px 11px 11px;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s}
@@ -75,16 +78,20 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 
 #compass{position:fixed;top:16px;right:20px;z-index:14;width:64px;height:64px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .6s}
-#scale{position:fixed;right:28px;bottom:26px;z-index:14;opacity:0;transition:opacity .6s;pointer-events:none;font-family:var(--mono);font-size:9.5px;color:#141414;text-align:right}
+#scale{position:fixed;right:20px;bottom:20px;z-index:14;opacity:0;transition:opacity .6s;pointer-events:none;font-family:var(--mono);font-size:9.5px;color:#141414;text-align:right}
 #scale .bar{height:6px;display:flex;margin-left:auto;transition:width .25s}
-#scale .bar i{flex:1;background:#141414;border:.8px solid #141414}
-#scale .bar i:nth-child(2n){background:#fff}
+#scale .bar i{flex:1;background:#fff;border:.8px solid #fff}
+#scale .bar i:nth-child(2n){background:transparent}
+#scale{color:#fff!important}
 #scale .lbl{display:flex;justify-content:space-between;margin-top:5px}
 #scale .sub{font-size:8.5px;color:#6B6B6B;margin-top:3px}
 .ui-on #compass,.ui-on #scale{opacity:1}
-#loader{position:fixed;inset:0;z-index:40;background:#F1EFEA;transition:opacity .8s}
+#labels{transition:opacity .8s}
+body.far #labels,body.intro-far #labels{opacity:0}
+#loader{position:fixed;inset:0;z-index:40;background:#1C2847;transition:opacity .8s}
 #legend{position:fixed;right:20px;top:92px;z-index:13;width:236px;background:rgba(251,250,246,.95);border:.6px solid #141414;padding:11px 13px 12px;opacity:0;transition:opacity .6s;font-size:10px}
-.ui-on #legend{opacity:1}
+.ui-on #legend{opacity:0;pointer-events:none}
+#legend{display:none}
 #legend h4{margin:0 0 8px;font-family:var(--mono);font-size:9px;letter-spacing:.16em}
 #legend .s{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:#6B6A64;margin:9px 0 5px}
 #legend .r{display:flex;align-items:center;gap:8px;margin:3px 0;line-height:1.25}
@@ -116,7 +123,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <div id="loader"></div>
 <button id="explore" disabled><span id="exploreTxt">Esplora</span></button>
 <div id="tip" role="tooltip"></div>
-<button id="compass" aria-label="Bussola: clicca per orientare la mappa con il nord in alto"><svg width="64" height="64" viewBox="-32 -32 64 64" style="overflow:visible"><g id="needle"><path d="M-10 14 L0 -14 L10 14 L0 7 Z" fill="#141414"/></g><text id="nLetter" x="0" y="-19" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#141414">N</text></svg></button>
+<button id="compass" aria-label="Bussola: clicca per orientare la mappa con il nord in alto"><svg width="64" height="64" viewBox="-32 -32 64 64" style="overflow:visible"><g id="needle"><path d="M-10 14 L0 -14 L10 14 L0 7 Z" fill="#FFFFFF"/></g><text id="nLetter" x="0" y="-19" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">N</text></svg></button>
 <aside id="legend"><button id="legBtn" aria-label="Riduci legenda">–</button><h4>LEGENDA</h4><div class="body">
 <div class="s">CATEGORIE · UN FILO PER CATEGORIA</div><div id="legCats"></div>
 <div class="s">SIMBOLI</div>
@@ -171,10 +178,10 @@ host.appendChild(renderer.domElement);
 const labelR = new CSS2DRenderer({ element: document.getElementById('labels') });
 labelR.setSize(innerWidth, innerHeight);
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 10, 40000);
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 10, 900000);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.07;
-controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 250; controls.maxDistance = 9000;
+controls.maxPolarAngle = Math.PI * 0.495; controls.minDistance = 250; controls.maxDistance = 190000;
 controls.enabled = false;
 
 const state = { gap: 0, gapT: 0, touring: false, step: 0, intro: true };
@@ -183,31 +190,63 @@ const layerY = L => state.intro ? introY[L] : (5 - L) * state.gap;
 const topY = L => layerY(L) + THICK(L);
 const W = (u, v, y) => new THREE.Vector3(u - WT / 2, y, v - DEP / 2);
 
-// ground: the map around Gaza (faded satellite, clouds, contour lines, timeline)
+// ---------------------------------------------------------------- the whole world under Gaza
+// Blue Marble (NASA) in equirectangular projection, rotated so its north matches the map, centred on Gaza
+const WD = 100000, HD = WD / 2, WORLD_Y = -900, CLOUD_Y = -480;
+const GAZA_LL = [34.38, 31.42];
+const NORTH0 = new THREE.Vector3(G.north[0], 0, G.north[1]).normalize();
+const worldGrp = new THREE.Group(); worldGrp.rotation.y = Math.atan2(-NORTH0.x, -NORTH0.z) * 0 + Math.atan2(-NORTH0.x, -NORTH0.z); scene.add(worldGrp);
+{
+  // rotation.y = θ maps (0,0,-1) to (-sinθ, 0, -cosθ) = north
+  worldGrp.rotation.y = Math.atan2(-NORTH0.x, -NORTH0.z);
+}
+const gx = GAZA_LL[0] / 360 * WD, gz = -GAZA_LL[1] / 180 * HD;
+const worldTex = new THREE.TextureLoader().load(window.TEX.world); worldTex.colorSpace = THREE.SRGBColorSpace; worldTex.anisotropy = 8;
+const worldMesh = new THREE.Mesh(new THREE.PlaneGeometry(WD, HD), new THREE.MeshBasicMaterial({ map: worldTex }));
+worldMesh.rotation.x = -Math.PI / 2; worldMesh.position.set(-gx, WORLD_Y, -gz); worldMesh.renderOrder = -3; worldGrp.add(worldMesh);
+// real cloud cover of the planet, drifting slowly eastwards
+const cloudA = new THREE.TextureLoader().load(window.TEX.worldClouds); cloudA.wrapS = THREE.RepeatWrapping;
+const cloudLayerM = new THREE.MeshBasicMaterial({ color: 0xffffff, alphaMap: cloudA, transparent: true, opacity: .62, depthWrite: false });
+const cloudLayer = new THREE.Mesh(new THREE.PlaneGeometry(WD, HD), cloudLayerM);
+cloudLayer.rotation.x = -Math.PI / 2; cloudLayer.position.set(-gx, CLOUD_Y, -gz); cloudLayer.renderOrder = -2; worldGrp.add(cloudLayer);
+// pulsing yellow rings on the world, around Gaza
+const rings = [0, 1, 2].map(k => {
+  const m = new THREE.Mesh(new THREE.RingGeometry(1, 1.012, 160), new THREE.MeshBasicMaterial({ color: 0xF2D13A, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2; m.position.y = WORLD_Y + 4; m.renderOrder = -2; scene.add(m); return { m, ph: k / 3 };
+});
+function worldView() {
+  // look along the map's north so the world reads upright
+  const az = Math.atan2(NORTH0.z, -NORTH0.x) * 180 / Math.PI;
+  return framing(worldPts(), az, 62, 0.9, 0, 0);
+}
+const worldPts = () => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3(a * WD * .45, WORLD_Y, b * HD * .42).applyAxisAngle(new THREE.Vector3(0, 1, 0), worldGrp.rotation.y));
+
+// ground: the map around Gaza at local scale, fading into the world
 const GR_ = window.GROUND;
 let groundM;
 {
   const gw = GR_.u1 - GR_.u0, gh = GR_.v1 - GR_.v0;
   const t = new THREE.TextureLoader().load(window.TEX.ground); t.colorSpace = THREE.SRGBColorSpace;
-  groundM = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
+  const ta = new THREE.TextureLoader().load(window.TEX.groundA);
+  groundM = new THREE.MeshBasicMaterial({ map: t, alphaMap: ta, transparent: true, depthWrite: false });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(gw, gh), groundM);
   m.rotation.x = -Math.PI / 2; m.position.set((GR_.u0 + GR_.u1) / 2 - WT / 2, -0.5, (GR_.v0 + GR_.v1) / 2 - DEP / 2); m.renderOrder = -1; scene.add(m);
 }
-// watercolour clouds drifting around the strip
+// watercolour clouds blown by the wind around and through the stack
 const clouds = [];
+const WIND = new THREE.Vector3(1, 0, 0.35).normalize();
+const CR = 5200;                                  // radius of the cloud field
 {
   const ct = new THREE.TextureLoader().load(window.TEX.cloud); ct.colorSpace = THREE.SRGBColorSpace;
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let k = 0; k < 34; k++) {
-    const side = rnd() < .5 ? -1 : 1;
-    const u = -350 + rnd() * (WT + 700);
-    const v = side < 0 ? -120 - rnd() * 520 : DEP + 80 + rnd() * 560;
-    const high = rnd() < .28;
-    const y = high ? 300 + rnd() * 1300 : 10 + rnd() * 160;
-    const sc = (high ? 420 : 520) + rnd() * 700;
-    const mat = new THREE.SpriteMaterial({ map: ct, transparent: true, depthWrite: false, opacity: 0 });
-    const sp = new THREE.Sprite(mat); sp.scale.set(sc, sc * (.55 + rnd() * .25), 1); sp.position.copy(W(u, v, y)); sp.renderOrder = 1;
-    scene.add(sp); clouds.push({ sp, mat, base: sp.position.clone(), ph: rnd() * 6.28, sp_: .02 + rnd() * .04, op: high ? .18 : .34 + rnd() * .18 });
+  for (let k = 0; k < 46; k++) {
+    const r = 900 + rnd() * (CR - 900), a = rnd() * 6.283;
+    const y = k < 14 ? -380 + rnd() * 300 : 60 + rnd() * 1700;
+    const sc = 500 + rnd() * 900;
+    const mat = new THREE.SpriteMaterial({ map: ct, transparent: true, depthWrite: false, opacity: 0, rotation: rnd() * 6.28 });
+    const sp = new THREE.Sprite(mat); sp.scale.set(sc, sc * (.55 + rnd() * .25), 1);
+    sp.position.set(Math.cos(a) * r, y, Math.sin(a) * r); sp.renderOrder = 1;
+    scene.add(sp); clouds.push({ sp, mat, sc, sp_: 28 + rnd() * 40, rot: (rnd() - .5) * .04, op: .42 + rnd() * .3, ph: rnd() * 6.28 });
   }
 }
 
@@ -422,6 +461,7 @@ function endTour() {
   state.gapT = GAP; setFocus(FREE); flyTo(HOME(), 1500);
 }
 btn.onclick = () => state.touring ? endTour() : startTour();
+
 prev.onclick = () => go(state.step - 1); next.onclick = () => go(state.step + 1);
 
 // ---------------------------------------------------------------- hover captions
@@ -518,7 +558,7 @@ function updateHUD() {
   const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0); right.y = 0; right.normalize();
   _b.copy(p0).addScaledVector(right, G.kmUnit).project(camera);
   const pxKm = Math.hypot(toPx(_b)[0] - ax, toPx(_b)[1] - ay);
-  const nice = [0.5, 1, 2, 5, 10, 20, 50]; let km = nice[nice.length - 1];
+  const nice = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]; let km = nice[nice.length - 1];
   for (const n of nice) if (n * pxKm >= 70) { km = n; break; }
   const w = Math.max(30, Math.min(220, km * pxKm));
   const label = (km < 1 ? '500 m' : km + ' km');
@@ -557,7 +597,8 @@ function introUpdate(now) {
   const co = 1 - Math.max(0, Math.min(1, (t - 0.02) / 0.16)); coverM.opacity = co; coverEdge.material.opacity = co; cover.visible = coverEdge.visible = co > 0.01;
   if (t >= 1) {
     cover.visible = coverEdge.visible = false;
-    state.intro = false; state.gap = state.gapT = GAP; controls.enabled = true; btn.disabled = false;
+    state.intro = false; state.gap = state.gapT = GAP; controls.enabled = true;
+    { const h = HOME(); window.HOMED = h.pos.distanceTo(h.tgt) * 1.02; controls.maxDistance = window.HOMED; } btn.disabled = false; 
     rebuild(true); setFocus(FREE); document.body.classList.add('ui-on');
   }
 }
@@ -581,12 +622,31 @@ function tick(now) {
     l.el.style.opacity = l.el.classList.contains('on') ? (l.op > 0.5 ? 1 : 0.3) : 0;
   });
   ticks.forEach(t => t.el.style.opacity = t.el.classList.contains('on') ? (layers[5].op > 0.5 ? 1 : 0.3) : 0);
-  clouds.forEach(c => { c.mat.opacity = lerp(c.mat.opacity, state.intro ? c.op * .6 : c.op, 0.02); c.sp.position.x = c.base.x + Math.sin(now * 0.00005 * c.sp_ * 20 + c.ph) * 60; c.sp.position.z = c.base.z + Math.cos(now * 0.00004 * c.sp_ * 20 + c.ph) * 30; });
+  const dt = Math.min(0.05, (now - (tick.last || now)) / 1000); tick.last = now;
+  clouds.forEach(c => {
+    c.sp.position.addScaledVector(WIND, c.sp_ * dt);
+    const d = Math.hypot(c.sp.position.x, c.sp.position.z);
+    if (d > CR && c.sp.position.x * WIND.x + c.sp.position.z * WIND.z > 0) { c.sp.position.x -= WIND.x * CR * 1.9; c.sp.position.z -= WIND.z * CR * 1.9; }
+    const edge = Math.max(0, Math.min(1, (CR - Math.hypot(c.sp.position.x, c.sp.position.z)) / 900));
+    const breathe = 1 + Math.sin(now * 0.00035 + c.ph) * 0.06;
+    c.sp.scale.x = c.sc * breathe; c.mat.rotation += c.rot * dt;
+    c.mat.opacity = c.op * edge * (0.85 + 0.15 * Math.sin(now * 0.0005 + c.ph));
+  });
+  cloudA.offset.x = (cloudA.offset.x + dt * 0.0016) % 1;
+  rings.forEach(r => { const t = ((now / 4200) + r.ph) % 1, rad = 2600 + t * 14000; r.m.scale.set(rad, rad, 1); r.m.material.opacity = (1 - t) * 0.55; });
   updateHUD();
   threads.forEach(t => { t.op = lerp(t.op, t.opT, k); t.m.opacity = t.op; t.mesh.visible = t.op > 0.01; });
   nodes.forEach(n => { n.op = lerp(n.op, n.opT, k); n.mat.opacity = n.op; });
   keyM.opacity = lerp(keyM.opacity, state.intro ? 0 : (keyM.userData.opT ?? .95), k);
   hoverBox.material.opacity = lerp(hoverBox.material.opacity, hoverBox.userData.opT || 0, 0.25);
+  if (window.HOMED) {
+    const d = camera.position.distanceTo(controls.target);
+    controls.maxDistance = anim ? 1e9 : Math.max(window.HOMED, Math.min(controls.maxDistance, d + 1));
+  }
+  const LIM = 1500;
+  controls.target.x = Math.max(-WT / 2 - LIM, Math.min(WT / 2 + LIM, controls.target.x));
+  controls.target.z = Math.max(-DEP / 2 - LIM, Math.min(DEP / 2 + LIM, controls.target.z));
+  controls.target.y = Math.max(-200, Math.min(2200, controls.target.y));
   controls.update();
   renderer.render(scene, camera); labelR.render(scene, camera);
 }
