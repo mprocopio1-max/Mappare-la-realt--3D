@@ -11,7 +11,7 @@
 :root{--ink:#111;--ink2:#3a3a3a;--g1:#8a8a86;--paper:#F6F6F3;--gaza:#F2D13A;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
-body{background:radial-gradient(120% 100% at 50% 45%,#2E3E66 0%,#1C2847 70%,#141C33 100%)}
+body{background:#FFFFFF}
 #scene,#labels{position:fixed;inset:0}
 #labels{pointer-events:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -80,15 +80,15 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #compass{position:fixed;top:16px;right:20px;z-index:14;width:64px;height:64px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .6s}
 #scale{position:fixed;right:20px;bottom:20px;z-index:14;opacity:0;transition:opacity .6s;pointer-events:none;font-family:var(--mono);font-size:9.5px;color:#141414;text-align:right}
 #scale .bar{height:6px;display:flex;margin-left:auto;transition:width .25s}
-#scale .bar i{flex:1;background:#fff;border:.8px solid #fff}
+#scale .bar i{flex:1;background:#141414;border:.8px solid #141414}
 #scale .bar i:nth-child(2n){background:transparent}
-#scale{color:#fff!important}
+#scale{color:#141414!important}
 #scale .lbl{display:flex;justify-content:space-between;margin-top:5px}
 #scale .sub{font-size:8.5px;color:#6B6B6B;margin-top:3px}
 .ui-on #compass,.ui-on #scale{opacity:1}
 #labels{transition:opacity .8s}
 body.far #labels,body.intro-far #labels{opacity:0}
-#loader{position:fixed;inset:0;z-index:40;background:#1C2847;transition:opacity .8s}
+#loader{position:fixed;inset:0;z-index:40;background:#FFFFFF;transition:opacity .8s}
 #legend{position:fixed;right:20px;top:92px;z-index:13;width:236px;background:rgba(251,250,246,.95);border:.6px solid #141414;padding:11px 13px 12px;opacity:0;transition:opacity .6s;font-size:10px}
 .ui-on #legend{opacity:0;pointer-events:none}
 #legend{display:none}
@@ -123,7 +123,7 @@ body.far #labels,body.intro-far #labels{opacity:0}
 <div id="loader"></div>
 <button id="explore" disabled><span id="exploreTxt">Esplora</span></button>
 <div id="tip" role="tooltip"></div>
-<button id="compass" aria-label="Bussola: clicca per orientare la mappa con il nord in alto"><svg width="64" height="64" viewBox="-32 -32 64 64" style="overflow:visible"><g id="needle"><path d="M-10 14 L0 -14 L10 14 L0 7 Z" fill="#FFFFFF"/></g><text id="nLetter" x="0" y="-19" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">N</text></svg></button>
+<button id="compass" aria-label="Bussola: clicca per orientare la mappa con il nord in alto"><svg width="64" height="64" viewBox="-32 -32 64 64" style="overflow:visible"><g id="needle"><path d="M-10 14 L0 -14 L10 14 L0 7 Z" fill="#141414"/></g><text id="nLetter" x="0" y="-19" text-anchor="middle" dominant-baseline="middle" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#141414">N</text></svg></button>
 <aside id="legend"><button id="legBtn" aria-label="Riduci legenda">–</button><h4>LEGENDA</h4><div class="body">
 <div class="s">CATEGORIE · UN FILO PER CATEGORIA</div><div id="legCats"></div>
 <div class="s">SIMBOLI</div>
@@ -192,7 +192,7 @@ const W = (u, v, y) => new THREE.Vector3(u - WT / 2, y, v - DEP / 2);
 
 // ---------------------------------------------------------------- the whole world under Gaza
 // Blue Marble (NASA) in equirectangular projection, rotated so its north matches the map, centred on Gaza
-const WD = 100000, HD = WD / 2, WORLD_Y = -900, CLOUD_Y = -480;
+const WD = 100000, HD = WD / 2, WORLD_Y = -3, CLOUD_Y = 20;
 const GAZA_LL = [34.38, 31.42];
 const NORTH0 = new THREE.Vector3(G.north[0], 0, G.north[1]).normalize();
 const worldGrp = new THREE.Group(); worldGrp.rotation.y = Math.atan2(-NORTH0.x, -NORTH0.z) * 0 + Math.atan2(-NORTH0.x, -NORTH0.z); scene.add(worldGrp);
@@ -236,7 +236,7 @@ const CR = 5200;                                  // radius of the cloud field
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   for (let k = 0; k < 46; k++) {
     const r = 900 + rnd() * (CR - 900), a = rnd() * 6.283;
-    const y = k < 14 ? -380 + rnd() * 300 : 60 + rnd() * 1700;
+    const y = k < 14 ? 30 + rnd() * 90 : 160 + rnd() * 1600;
     const sc = 500 + rnd() * 900;
     const mat = new THREE.SpriteMaterial({ map: ct, transparent: true, depthWrite: false, opacity: 0, rotation: rnd() * 6.28 });
     const sp = new THREE.Sprite(mat); sp.scale.set(sc, sc * (.55 + rnd() * .25), 1);
