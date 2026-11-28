@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .lab.on{opacity:1}
 .city,.tick,.band{white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;color:#141414}
 .city{font-family:var(--mono);font-size:8.8px;font-weight:700;background:#141414;color:var(--gaza);padding:2px 5px}
-.tick{font-family:var(--sans);font-size:13px;font-weight:700;background:#141414;color:#fff;padding:2px 7px 3px}
+.tick{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;line-height:1;background:#141414;color:#fff;padding:3px 7px 4px}
 .band{font-family:var(--mono);line-height:1;color:#fff;padding:3px 7px 4px}
 .band .c{display:inline;font-size:10px;font-weight:700;margin-right:6px}
 .band .n{display:inline;font-size:10.5px;font-weight:700;letter-spacing:.08em}
@@ -265,7 +265,7 @@ for (let L = 0; L < 6; L++) {
   const mesh = new THREE.Mesh(geo, [topM, sideM]); mesh.userData.L = L;
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: .35 }));
   const grp = new THREE.Group(); grp.add(mesh, edges); scene.add(grp);
-  const el = document.createElement('div'); el.className = 'band'; el.innerHTML = `<span class="c">${LAYER[L].code}</span><span class="n">${LAYER[L].name}</span>`; el.style.background = L === 5 ? '#141414' : CAT[L];
+  const el = document.createElement('div'); el.className = 'band'; el.innerHTML = `<span class="n">${LAYER[L].name}</span>`; el.style.background = L === 5 ? '#141414' : CAT[L];
   const lab = new CSS2DObject(el); lab.center.set(0, 0.5); scene.add(lab);
   layers.push({ grp, mesh, topM, sideM, edgeM: edges.material, lab, el, op: 1, opT: 1 });
 }
@@ -415,7 +415,7 @@ const STEPS = [
     p: 'La linea del tempo corre sul mare, parallela alla costa: il 1492 sta a sud, verso Rafah, il 2026 a nord, verso Beit Hanoun. Il tempo non è in scala: gli ultimi decenni occupano più spazio perché sono i più densi di eventi, e lì le curve di livello si infittiscono.',
     f: () => ({ layers: [5], threads: [], nodes: KEYIDS, labels: [], keys: true, ticks: true }), cam: () => framing(layerPts(5).concat([W(170, tlV(170), 0), W(2080, tlV(2080), 0)]), 70, 26, 0.8, -20), cities: true },
   ...[0, 1, 2, 3, 4].map(L => ({
-    k: `Categoria ${LAYER[L].code}`, t: LAYER[L].name.charAt(0) + LAYER[L].name.slice(1).toLowerCase(),
+    k: 'Categoria', t: LAYER[L].name.charAt(0) + LAYER[L].name.slice(1).toLowerCase(),
     p: sw(L) + [
       'Gli strumenti che catturano e misurano lo spazio e lo trasformano in dato: fotografia aerea, satelliti, GIS e layer, GPS, Google Maps, Street View, Apple Mappe. Ogni tecnologia cambia ciò che è possibile vedere.',
       'Proiezioni, convenzioni e linguaggi visivi: da Mercatore a Gall-Peters, Robinson ed Equal Earth, insieme alle contro-visualizzazioni di Du Bois. Disegnare il mondo è sempre una scelta.',
@@ -482,8 +482,8 @@ function pick(ev) {
   return null;
 }
 function capHTML(n) {
-  if (n.key) { const [d, t, p] = KEYTXT[n.i]; return `<span class="tag" style="background:${YEL};color:#141414">EVENTO CHIAVE · ${LAYER[n.L].code} ${LAYER[n.L].name}</span><br><div class="d">${d}</div><div class="t">${t}</div><div class="b">${p}</div>`; }
-  return `<span class="tag" style="background:${CAT[Math.min(n.L, 4)]}">${LAYER[n.L].code} ${LAYER[n.L].name}</span><br>` + `<div class="d">${n.pal ? '<span class="pal"></span>' : ''}${n.date}</div><div class="t">${n.title}</div>` + (n.body ? `<div class="b">${n.body}</div>` : '');
+  if (n.key) { const [d, t, p] = KEYTXT[n.i]; return `<span class="tag" style="background:${YEL};color:#141414">EVENTO CHIAVE · ${LAYER[n.L].name}</span><br><div class="d">${d}</div><div class="t">${t}</div><div class="b">${p}</div>`; }
+  return `<span class="tag" style="background:${CAT[Math.min(n.L, 4)]}">${LAYER[n.L].name}</span><br>` + `<div class="d">${n.pal ? '<span class="pal"></span>' : ''}${n.date}</div><div class="t">${n.title}</div>` + (n.body ? `<div class="b">${n.body}</div>` : '');
 }
 function showTip(hit, ev) {
   const key = hit.rect ? 'r' + hit.rect.img : 'n' + hit.node.i;
@@ -536,7 +536,7 @@ controls.addEventListener('start', () => { anim = null; hideTip(); });
 
 
 // ---------------------------------------------------------------- legend
-document.getElementById('legCats').innerHTML = [0, 1, 2, 3, 4].map(L => `<div class="r"><i style="background:${CAT[L]}"><b style="background:${CAT[L]}"></b></i><code style="color:${CAT[L]}">${LAYER[L].code}</code>${LAYER[L].name.charAt(0) + LAYER[L].name.slice(1).toLowerCase()}</div>`).join('');
+document.getElementById('legCats').innerHTML = [0, 1, 2, 3, 4].map(L => `<div class="r"><i style="background:${CAT[L]}"><b style="background:${CAT[L]}"></b></i>${LAYER[L].name.charAt(0) + LAYER[L].name.slice(1).toLowerCase()}</div>`).join('');
 document.getElementById('legBtn').onclick = () => { const l = document.getElementById('legend'); l.classList.toggle('min'); document.getElementById('legBtn').textContent = l.classList.contains('min') ? '+' : '–'; };
 
 // ---------------------------------------------------------------- compass + scale
