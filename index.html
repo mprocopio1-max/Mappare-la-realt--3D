@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--ink2:#3a3a3a;--g1:#8a8a86;--paper:#F6F6F3;--gaza:#F2D13A;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root{--ink:#111;--ink2:#3a3a3a;--g1:#8a8a86;--paper:#F6F6F3;--gaza:#FFE500;--sans:'Inter',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
 body{background:#FFFFFF}
@@ -19,7 +19,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 #explore{position:fixed;top:24px;left:24px;z-index:20;background:rgba(255,255,255,.96);color:#141414;border:.6px solid #141414;border-radius:0;padding:9px 14px 9px;font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:8px;transition:opacity .6s,background .2s,color .2s}
 #explore:hover{background:#141414;color:#fff}
-#explore .ic{width:8px;height:8px;border-radius:50%;background:var(--gaza);box-shadow:0 0 0 3px rgba(242,209,58,.25)}
+#explore .ic{width:8px;height:8px;border-radius:50%;background:var(--gaza);box-shadow:0 0 0 3px rgba(255,229,0,.25)}
 #explore[disabled]{opacity:0;pointer-events:none}
 #world{position:fixed;top:24px;left:128px;z-index:20;background:rgba(255,255,255,.96);color:#141414;border:.6px solid #141414;padding:9px 14px;font-family:var(--sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;transition:opacity .6s,background .2s,color .2s}
 #world:hover{background:#141414;color:#fff}
@@ -116,6 +116,7 @@ body.far #labels,body.intro-far #labels{opacity:0}
 </script>
 <script src="data.js"></script>
 <script src="tex.js"></script>
+<script src="halo.js"></script>
 </head>
 <body>
 <div id="scene" aria-label="Mappa 3D della Striscia di Gaza in strati: trascina per ruotare, rotella per lo zoom"></div>
@@ -127,12 +128,12 @@ body.far #labels,body.intro-far #labels{opacity:0}
 <aside id="legend"><button id="legBtn" aria-label="Riduci legenda">–</button><h4>LEGENDA</h4><div class="body">
 <div class="s">CATEGORIE · UN FILO PER CATEGORIA</div><div id="legCats"></div>
 <div class="s">SIMBOLI</div>
-<div class="r"><span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#F2D13A" stroke="#141414" stroke-width="1.6"/></svg></span>Evento chiave</div>
-<div class="r"><span class="k"><svg width="26" height="8"><path d="M0 4h26" stroke="#E2BC12" stroke-width="2" stroke-dasharray="5 3"/></svg></span>Data dell’evento chiave</div>
-<div class="r"><span class="k"><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" fill="#fff" stroke="#C63D7A" stroke-width="2"/></svg></span>Immagine (cornice = categoria)</div>
+<div class="r"><span class="k"><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#FFE500" stroke="#141414" stroke-width="1.6"/></svg></span>Evento chiave</div>
+<div class="r"><span class="k"><svg width="26" height="8"><path d="M0 4h26" stroke="#FFD000" stroke-width="2" stroke-dasharray="5 3"/></svg></span>Data dell’evento chiave</div>
+<div class="r"><span class="k"><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" fill="#fff" stroke="#FF2B4E" stroke-width="2"/></svg></span>Immagine (cornice = categoria)</div>
 <div class="r"><span class="k"><svg width="26" height="10"><path d="M0 5h26" stroke="#fff" stroke-width="4"/><path d="M4 1v8M13 1v8M22 1v8" stroke="#141414"/></svg></span>Linea del tempo lungo la costa</div>
-<div class="r"><span class="k"><svg width="26" height="12"><rect width="26" height="12" fill="#8A9A6A"/><path d="M0 6h26" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/></svg></span>Confine Apple Mappe | Google Maps</div>
-<div class="r"><span class="k"><svg width="26" height="10"><path d="M1 7q6-7 12 0t12 0" fill="none" stroke="#141414" stroke-width=".8"/></svg></span>Curva di livello · densità di eventi</div>
+<div class="r"><span class="k"><svg width="26" height="12"><rect width="26" height="12" fill="#2EEA3A"/><path d="M0 6h26" stroke="#fff" stroke-width="2" stroke-dasharray="5 3"/></svg></span>Confine Apple Mappe | Google Maps</div>
+<div class="r"><span class="k"><svg width="26" height="10"><path d="M1 7q6-7 12 0t12 0" fill="none" stroke="#141414" stroke-width=".8"/></svg></span>Curva di livello · colore = categoria prevalente nel periodo</div>
 </div></aside>
 <div id="scale" aria-label="Scala"><div class="bar"><i></i><i></i><i></i><i></i><i></i></div><div class="lbl"><span>0</span><span id="scaleTxt">5 km</span></div></div>
 <section id="tour" aria-live="polite">
@@ -149,8 +150,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 const D = window.DATA, G = D.geo, WT = G.WT, DEP = G.DEP;
-const CAT = ['#1E9C8A', '#7C5BD0', '#C63D7A', '#6E9E2C', '#C8782A'];
-const YEL = '#F2D13A';
+const CAT = ['#00E1FF', '#4F5BFF', '#FF2B4E', '#2EEA3A', '#FF8A00'];
+const YEL = '#FFE500';
 const KEYIDS = [48, 33, 18, 7, 54];
 const KEEP = new Set(D.rects.map(r => r.node).concat(KEYIDS));
 const KEYTXT = {
@@ -265,7 +266,7 @@ for (let L = 0; L < 6; L++) {
   const mesh = new THREE.Mesh(geo, [topM, sideM]); mesh.userData.L = L;
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: 0x141414, transparent: true, opacity: .35 }));
   const grp = new THREE.Group(); grp.add(mesh, edges); scene.add(grp);
-  const el = document.createElement('div'); el.className = 'band'; el.innerHTML = `<span class="n">${LAYER[L].name}</span>`; el.style.background = L === 5 ? '#141414' : CAT[L];
+  const el = document.createElement('div'); el.className = 'band'; el.innerHTML = `<span class="n">${LAYER[L].name}</span>`; el.style.background = L === 5 ? '#141414' : CAT[L]; if (L !== 5 && L !== 1) el.style.color = '#141414';
   const lab = new CSS2DObject(el); lab.center.set(0, 0.5); scene.add(lab);
   layers.push({ grp, mesh, topM, sideM, edgeM: edges.material, lab, el, op: 1, opT: 1 });
 }
@@ -333,9 +334,17 @@ const threads = [0, 1, 2, 3, 4].map(L => {
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), m); mesh.renderOrder = 5; scene.add(mesh);
   return { L, seq, m, mesh, op: 0, opT: 0 };
 });
+// aloni: buffer concentrici attorno ai fili e nuvole di densità attorno agli eventi (stile reference)
+const halos = (window.HALO || []).map(h => {
+  const m = new THREE.LineBasicMaterial({ color: h.c, transparent: true, opacity: 0, depthWrite: false });
+  const g = new THREE.Group();
+  h.r.forEach(a => { const pts = []; for (let i = 0; i < a.length; i += 2) pts.push(new THREE.Vector3(a[i] - WT / 2, THICK(h.L) + 1.2, a[i + 1] - DEP / 2)); const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m); ln.renderOrder = 4; g.add(ln); });
+  layers[h.L].grp.add(g);
+  return { ...h, m, g };
+});
 function curveOf(seq) { return new THREE.CatmullRomCurve3(seq.map(i => P3(nodes[i])), false, 'centripetal', .5); }
 // key events: dashed yellow line from the coast (where the timeline points) up to the event
-const keyM = new THREE.LineDashedMaterial({ color: 0xE2BC12, dashSize: 9, gapSize: 6, transparent: true, opacity: 0 });
+const keyM = new THREE.LineDashedMaterial({ color: 0xFFD000, dashSize: 9, gapSize: 6, transparent: true, opacity: 0 });
 const keyLine = new THREE.LineSegments(new THREE.BufferGeometry(), keyM); scene.add(keyLine);
 let threadsBuilt = -1;
 function rebuild(full) {
@@ -634,6 +643,7 @@ function tick(now) {
   updateHUD();
   threads.forEach(t => { t.op = lerp(t.op, t.opT, k); t.m.opacity = t.op; t.mesh.visible = t.op > 0.01; });
   nodes.forEach(n => { n.op = lerp(n.op, n.opT, k); n.mat.opacity = n.op; });
+  halos.forEach(h => { const o = h.o * layers[h.L].op * threads[h.L].op; h.m.opacity = o; h.g.visible = o > 0.01; });
   keyM.opacity = lerp(keyM.opacity, state.intro ? 0 : (keyM.userData.opT ?? .95), k);
   hoverBox.material.opacity = lerp(hoverBox.material.opacity, hoverBox.userData.opT || 0, 0.25);
   if (window.HOMED) {
