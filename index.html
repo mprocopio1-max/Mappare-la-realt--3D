@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mappare la realtà</title>
+<title>The last image</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -414,8 +414,8 @@ const keyStep = (i, k) => {
     cam: () => { const m = nodes[i]; return framing([P3(m), W(m.u, m.v, topY(5)), W(m.u, tlV(m.u), 0), W(m.u - 320, m.v, topY(m.L)), W(m.u + 320, m.v, topY(m.L))], 58, 16, 1.35); } };
 };
 const STEPS = [
-  { k: 'Introduzione', t: 'Mappare la realtà',
-    p: 'Questa mappa ricostruisce come lo sguardo cartografico è cambiato dal 1492 a oggi, e come tutte queste storie arrivano a un unico territorio: Gaza tra il 2023 e il 2026. Ogni strato è una categoria, ogni categoria ha un colore e un filo che ne unisce gli eventi nel tempo.',
+  { k: 'Introduzione', t: 'The last image',
+    p: 'Su Google Maps Gaza appare distrutta, su Apple Mappe ancora intatta. Nessuna delle due mente, eppure non possono essere vere insieme. Da questa crepa la mappa ripercorre come lo sguardo cartografico è cambiato dal 1492 a oggi. Ogni strato è una categoria, ogni categoria ha un colore e un filo che ne unisce gli eventi nel tempo.',
     f: () => FREE, cam: () => framing(allPts(), 45, 28, 1.02) },
   { k: 'La mappa', t: 'Gaza divisa tra Apple e Google',
     p: 'In basso c’è il territorio: la Striscia ricoperta da due immagini satellitari dello stesso luogo. Sul lato del mare Apple Mappe mostra la città ancora intatta, sul lato della terra Google Maps mostra le macerie. Intorno, il satellite sfuma tra le nuvole e le curve di livello.',
@@ -436,9 +436,9 @@ const STEPS = [
     cam: () => framing(layerPts(L), 78, 55, 0.98),
   })),
   keyStep(48, 1), keyStep(33, 2), keyStep(18, 3), keyStep(7, 4), keyStep(54, 5),
-  { k: 'Convergenza', t: 'Tutti i fili arrivano a Gaza',
-    p: 'Tecnologia, rappresentazione, politica, cultura e pratiche scendono strato dopo strato fino allo stesso territorio. La mappa non mostra il presente, ma la data dell’ultima immagine: chi decide quando aggiornarla decide anche che cosa, di Gaza, esiste ancora.',
-    f: () => ({ ...FREE }), cam: () => framing(allPts(), 20, 14, 1.0) },
+  { k: 'Chiusura', t: 'I am not a bird',
+    p: 'Davanti alle fotografie aeree della sua terra, la madre dell’artista zuni Jim Enote disse soltanto: «I am not a bird», non sono un uccello. Forse è da qui che bisogna ripartire, da uno sguardo che non sta sopra ma dentro. Torno alle due Gaza: nessuna delle due mostra il presente. Mappare non ha mai significato solo rappresentare la realtà, ma produrla, dividerla e decidere che cosa resta visibile. Questa è l’ultima immagine. Fino alla prossima.',
+    f: () => ({ layers: [5], threads: [], nodes: [], labels: [], keys: false, ticks: false }), cam: () => framing(layerPts(5), 20, 18, 0.85), cities: true },
 ];
 
 const tourEl = document.getElementById('tour'), prev = document.getElementById('prev'), next = document.getElementById('next');
